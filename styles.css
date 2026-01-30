@@ -1,0 +1,49 @@
+:root {
+  color-scheme: dark;
+}
+
+body.glow-on .bg-grid::before {
+  opacity: 0.3;
+}
+
+body.glow-on .profile-card {
+  box-shadow: 0 25px 60px -35px rgba(56, 189, 248, 0.9);
+  border-color: rgba(56, 189, 248, 0.6);
+}
+
+.bg-grid {
+  min-height: 100vh;
+  position: relative;
+}
+
+.bg-grid::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(148, 163, 184, 0.2) 1px, transparent 0);
+  background-size: 32px 32px;
+  opacity: 0.12;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.6);
+}
+
+@media (max-width: 640px) {
+  .bg-grid::before {
+    background-size: 24px 24px;
+  }
+}
